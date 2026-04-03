@@ -142,7 +142,7 @@ class WebPublisher : public Publisher<WebSubscriberProxy, SensorDataUpdate>
       Serial.println("checking for subscriber");
       //      auto client = server.available();
 
-      WiFiClient client = server.available();
+      WiFiClient client = server.accept();
 
       if (client)
       {

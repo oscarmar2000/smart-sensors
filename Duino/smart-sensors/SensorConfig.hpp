@@ -6,6 +6,7 @@ class DigitalSensor;
 class AnalogSensor;
 class DiscreteSensor;
 class SHT3xSensor;
+class AndonSensor;
 
 template<typename ... SENSORS>
 class BaseConfigs
@@ -32,4 +33,10 @@ public:
   using vSensor = std::variant<SENSORS...>;
 };
 
-using Configs = BaseConfigs<DigitalSensor, AnalogSensor, DiscreteSensor, SHT3xSensor>;
+using Configs = BaseConfigs <
+                             DigitalSensor,
+                             AnalogSensor,
+                             DiscreteSensor,
+                             //SHT3xSensor,
+                             AndonSensor
+                             >;

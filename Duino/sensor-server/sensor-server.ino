@@ -17,12 +17,14 @@ auto ms2  = AnalogSensor(cfg2);
 auto cfg3 = AnalogConfig{3};
 auto ms3  = DiscreteSensor(cfg3);
 
-auto cfg4 = SHT3xConfig{0x44, SHT3xConfig::SelValue::TEMPERATURE, true, I2C_SDA, I2C_SCL};
-auto ms4  = SHT3xSensor(cfg4);
+//auto cfg4 = SHT3xConfig{0x44, SHT3xConfig::SelValue::TEMPERATURE, true, I2C_SDA, I2C_SCL};
+//auto ms4  = SHT3xSensor(cfg4);
 
-auto ms5 = SHT3xSensor({0x44, SHT3xConfig::SelValue::HUMIDITY, false});
+// auto ms5 = SHT3xSensor({0x44, SHT3xConfig::SelValue::HUMIDITY, false});
 
-SensorCtrl ctrl(ms1, ms2, ms3, ms4, ms5);
+auto andon = AndonSensor({12,13,14,15});
+
+SensorCtrl ctrl(ms1, ms2, ms3, andon);
 
 void setup() {
   Serial.begin(115200);
