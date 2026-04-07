@@ -10,21 +10,21 @@ const char *password = "SSID_PASSWORD";
 #define I2C_SDA 8
 #define I2C_SCL 9
 
-auto cfg1 = DigitalConfig{1};
+auto cfg1 = DigitalConfig{4};
 auto ms1  = DigitalSensor(cfg1);
-auto cfg2 = AnalogConfig{2, 0, 5.0, 1024};
-auto ms2  = AnalogSensor(cfg2);
-auto cfg3 = AnalogConfig{3};
-auto ms3  = DiscreteSensor(cfg3);
+//auto cfg2 = AnalogConfig{2, 0, 5.0, 1024};
+//auto ms2  = AnalogSensor(cfg2);
+//auto cfg3 = AnalogConfig{3};
+//auto ms3  = DiscreteSensor(cfg3);
 
 //auto cfg4 = SHT3xConfig{0x44, SHT3xConfig::SelValue::TEMPERATURE, true, I2C_SDA, I2C_SCL};
 //auto ms4  = SHT3xSensor(cfg4);
 
 // auto ms5 = SHT3xSensor({0x44, SHT3xConfig::SelValue::HUMIDITY, false});
 
-auto andon = AndonSensor({12,13,14,15});
+auto andon = AndonSensor({14,27,26,25});
 
-SensorCtrl ctrl(ms1, ms2, ms3, andon);
+SensorCtrl ctrl(ms1, andon);
 
 void setup() {
   Serial.begin(115200);

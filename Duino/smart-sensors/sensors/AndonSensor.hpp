@@ -38,6 +38,7 @@ class AndonPort : public Configurator<AndonPort, AndonConfig>
         int i = 0;
         for (const auto p : m_ports) {
             inputs[i] = (digitalRead(p) == HIGH);
+			i++;
         }
         return inputs;
     }
@@ -51,13 +52,21 @@ class DefAndonProc
   public:
     AndonPort::OutputType calc(AndonPort::InputType in) {
         int i = 0;
+		int res = -1;
+		Serial.println("andon values");
         for (const auto val : in) {
-            if (val) {                
-                return i;
+            if (val) {
+                res = i*10;
             }
-            i++;
+
+			Serial.print(i);
+			Serial.print(',');
+			Serial.print(val);
+			Serial.print('\n');
+
+			i++;
         }
-        return -1;
+        return res;
     }
 };
 
